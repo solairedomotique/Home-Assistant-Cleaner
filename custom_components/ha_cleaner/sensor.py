@@ -1,4 +1,4 @@
-"""Diagnostic sensors for Home Assistant Cleaner."""
+"""Diagnostic summary sensors for Home Assistant Cleaner."""
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -12,19 +12,15 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities,
 ) -> None:
-    """Set up diagnostic sensors."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([
-        HACleanerSensor(coordinator, "total_entities", "Total entities", "mdi:database"),
-        HACleanerSensor(coordinator, "enabled_entities", "Enabled entities", "mdi:check-circle-outline"),
-        HACleanerSensor(coordinator, "disabled_entities", "Disabled entities", "mdi:eye-off"),
-        HACleanerSensor(coordinator, "unavailable_entities", "Unavailable entities", "mdi:alert-circle-outline"),
-        HACleanerSensor(coordinator, "missing_state_entities", "Entities without state", "mdi:help-circle-outline"),
+        HACleanerSensor(coordinator, "sensor_count", "Capteurs", "mdi:thermometer"),
+        HACleanerSensor(coordinator, "automation_count", "Automatisations", "mdi:robot"),
     ])
 
 
 class HACleanerSensor(CoordinatorEntity, SensorEntity):
-    """Expose one count from the scan."""
+    """Expose one diagnostic list and its count."""
 
     _attr_has_entity_name = True
 
@@ -41,12 +37,8 @@ class HACleanerSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        attribute_keys = {
-            "disabled_entities": "disabled",
-            "unavailable_entities": "unavailable",
-            "missing_state_entities": "missing_state",
+        list_key = "sensors" if self._key == "sensor_count" else "automations"
+        return {
+            "entities": self.coordinator.data.get(list_key, []),
+            "last_scan": self.coordinator.data.get("scan_time"),
         }
-        key = attribute_keys.get(self._key)
-        if key:
-            return {"entities": self.coordinator.data.get(key, [])}
-        return {}

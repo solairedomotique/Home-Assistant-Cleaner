@@ -1,38 +1,31 @@
 # Home Assistant Cleaner
 
-A read-only Home Assistant integration by **Solaire Domotique**.
+Home Assistant diagnostic integration by **Solaire Domotique**.
 
-> Early development — version 0.1.0. This first version inventories entities and reports disabled, unavailable, and missing-state entities. It does not delete or modify anything.
+## V0.2.0 — sensor and automation diagnostics
 
-## Current features
+Two separate diagnostic lists are exposed as Home Assistant entities:
 
-- Counts registered entities and enabled entities.
-- Lists entities disabled in the entity registry.
-- Lists enabled entities whose state is `unavailable` or `unknown`.
-- Reports enabled registry entries for which no state is currently available.
-- Refreshes automatically every 10 minutes.
-- Exposes results as Home Assistant sensors and sensor attributes.
+- **Capteurs**: `sensor.*` and `binary_sensor.*`, current state, disabled status, last reported time when available, last state change, and estimated inactive days.
+- **Automatisations**: `automation.*`, enabled/disabled status, last trigger time, never-triggered status, and days since last trigger.
+
+The lists are available in the attributes of:
+- the two entities named **Capteurs** and **Automatisations** created by the integration
+
+The integration refreshes every five minutes.
+
+## Important limitations
+
+- A sensor's last reported timestamp is not guaranteed to represent a physical device heartbeat. Some integrations only report when a value changes or when the integration publishes an update.
+- For automations, the inactivity calculation uses Home Assistant's `last_triggered` attribute. An automation that is event-driven or seasonal may legitimately remain unused for long periods.
+- This version is **read-only**. It does not delete entities or automations. Deletion requires separate, explicit preview and confirmation workflows; deleting an entity-registry entry is not equivalent to deleting the underlying integration/device or the automation configuration.
 
 ## Installation
 
-### Manual
-Copy `custom_components/ha_cleaner` into the `custom_components` directory of your Home Assistant configuration, restart Home Assistant, then add **Home Assistant Cleaner** from Settings → Devices & services.
+Copy `custom_components/ha_cleaner` into the Home Assistant `custom_components` directory, restart Home Assistant, then add **Home Assistant Cleaner** in Settings → Devices & services.
 
-### HACS
-This repository is intended to be added to HACS as a custom integration. A tagged release and validation are still required before treating it as a stable published integration.
-
-## Safety
-
-This integration is read-only. It never removes entities, devices, integrations, automations, scripts, or dashboards.
-
-An entity being unavailable, unknown, or disabled does **not** necessarily mean it is unused. This version does not claim to detect unused entities or references in automations and dashboards.
-
-## Roadmap
-
-- V0.1.0: read-only entity inventory and diagnostic counts.
-- V0.2.0: reference analysis for automations, scripts, and dashboard configuration, with explicit limitations.
-- V0.3.0: guided cleanup proposals, always requiring manual confirmation.
+For HACS, add this repository as a custom repository of category Integration. A tagged release and validation are still required before broad publication.
 
 ## Project
 
-Created by [Solaire Domotique](https://www.youtube.com/@SolaireDomotique).
+[GitHub](https://github.com/solairedomotique/Home-Assistant-Cleaner) · [Solaire Domotique](https://www.youtube.com/@SolaireDomotique)
