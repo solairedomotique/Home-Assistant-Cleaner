@@ -10,8 +10,7 @@ Two separate diagnostic lists are exposed as Home Assistant entities:
 - **Automatisations**: `automation.*`, enabled/disabled status, last trigger time, never-triggered status, and days since last trigger.
 
 The lists are available in the attributes of:
-- `sensor.ha_cleaner_capteurs`
-- `sensor.ha_cleaner_automatisations`
+- the two entities named **Capteurs** and **Automatisations** created by the integration
 
 The integration refreshes every five minutes.
 
