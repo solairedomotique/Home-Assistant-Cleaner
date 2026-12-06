@@ -1,0 +1,12 @@
+{
+  "domain": "ha_cleaner",
+  "name": "Home Assistant Cleaner",
+  "codeowners": [
+    "solairedomotique"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/solairedomotique/Home-Assistant-Cleaner",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0"
+}
