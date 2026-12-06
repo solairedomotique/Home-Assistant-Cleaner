@@ -1,31 +1,20 @@
 # Home Assistant Cleaner
 
-Home Assistant diagnostic integration by **Solaire Domotique**.
+Interface d’administration Home Assistant par Solaire Domotique.
 
-## V0.2.0 — sensor and automation diagnostics
+## Version 1.0.0
+- Panneau dédié « Cleaner » dans la barre latérale (administrateurs).
+- Deux vues : Capteurs et Automatisations.
+- État, statut et durée estimée depuis la dernière activité connue.
+- Suppression individuelle avec confirmation.
+- Suppression par seuil de jours : aperçu des éléments puis confirmation.
+- Rafraîchissement après suppression.
 
-Two separate diagnostic lists are exposed as Home Assistant entities:
-
-- **Capteurs**: `sensor.*` and `binary_sensor.*`, current state, disabled status, last reported time when available, last state change, and estimated inactive days.
-- **Automatisations**: `automation.*`, enabled/disabled status, last trigger time, never-triggered status, and days since last trigger.
-
-The lists are available in the attributes of:
-- the two entities named **Capteurs** and **Automatisations** created by the integration
-
-The integration refreshes every five minutes.
-
-## Important limitations
-
-- A sensor's last reported timestamp is not guaranteed to represent a physical device heartbeat. Some integrations only report when a value changes or when the integration publishes an update.
-- For automations, the inactivity calculation uses Home Assistant's `last_triggered` attribute. An automation that is event-driven or seasonal may legitimately remain unused for long periods.
-- This version is **read-only**. It does not delete entities or automations. Deletion requires separate, explicit preview and confirmation workflows; deleting an entity-registry entry is not equivalent to deleting the underlying integration/device or the automation configuration.
+## Précautions importantes
+- Pour les capteurs, seule l’entrée du registre d’entités est retirée. L’appareil et l’intégration restent présents ; une intégration peut recréer l’entité.
+- Pour les automatisations, la suppression passe par l’API de configuration Home Assistant. Les automatisations qui ne sont pas gérées par l’éditeur UI peuvent être refusées par Home Assistant ; le panneau affiche alors l’échec.
+- L’ancienneté de rapport d’un capteur n’est pas une preuve de panne : certains capteurs ne publient que lorsque leur valeur change.
+- Les éléments désactivés et ceux sans date d’activité ne sont pas ciblés par le nettoyage par ancienneté.
 
 ## Installation
-
-Copy `custom_components/ha_cleaner` into the Home Assistant `custom_components` directory, restart Home Assistant, then add **Home Assistant Cleaner** in Settings → Devices & services.
-
-For HACS, add this repository as a custom repository of category Integration. A tagged release and validation are still required before broad publication.
-
-## Project
-
-[GitHub](https://github.com/solairedomotique/Home-Assistant-Cleaner) · [Solaire Domotique](https://www.youtube.com/@SolaireDomotique)
+Dépôt HACS personnalisé, catégorie Integration. Installer la version 1.0.0, redémarrer Home Assistant et recharger l’intégration. Le panneau Cleaner est réservé aux administrateurs.
