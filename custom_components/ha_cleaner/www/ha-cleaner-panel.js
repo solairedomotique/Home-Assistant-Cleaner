@@ -2,8 +2,8 @@ class HACleanerPanel extends HTMLElement {
   set hass(hass) { this._hass=hass; this.render(); }
   getData() {
     const states=Object.values(this._hass?.states||{});
-    const sensor=states.find(x=>x.entity_id==="sensor.ha_cleaner_sensor_count");
-    const auto=states.find(x=>x.entity_id==="sensor.ha_cleaner_automation_count");
+    const sensor=states.find(x=>x.entity_id.startsWith("sensor.") && Array.isArray(x.attributes?.entities) && x.attributes.entities.some(e=>e.entity_id?.startsWith("sensor.") || e.entity_id?.startsWith("binary_sensor.")));
+    const auto=states.find(x=>x.entity_id.startsWith("sensor.") && Array.isArray(x.attributes?.entities) && x.attributes.entities.some(e=>e.entity_id?.startsWith("automation.")));
     return {sensors:sensor?.attributes?.entities||[],automations:auto?.attributes?.entities||[]};
   }
   esc(v){return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
