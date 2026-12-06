@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from homeassistant import config_entries
+from homeassistant.core import callback
 
 
 class HACleanerConfigFlow(config_entries.ConfigFlow, domain="ha_cleaner"):
@@ -16,3 +17,4 @@ class HACleanerConfigFlow(config_entries.ConfigFlow, domain="ha_cleaner"):
         if user_input is not None:
             return self.async_create_entry(title="Home Assistant Cleaner", data={})
         return self.async_show_form(step_id="user")
+
