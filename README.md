@@ -2,6 +2,12 @@
 
 Interface d’administration Home Assistant par Solaire Domotique.
 
+## Version 1.0.1
+- Compatibilité avec l’API actuelle des panneaux personnalisés Home Assistant : enregistrement via `panel_custom.async_register_panel`.
+- Enregistrement asynchrone du fichier JavaScript statique, une seule fois au démarrage de l’intégration.
+- Désactivation du cache HTTP pour éviter de conserver une ancienne version du panneau après mise à jour.
+- Retrait du panneau de la barre latérale lors du déchargement de la dernière entrée de configuration.
+
 ## Version 1.0.0
 - Panneau dédié « Cleaner » dans la barre latérale (administrateurs).
 - Deux vues : Capteurs et Automatisations.
@@ -17,4 +23,4 @@ Interface d’administration Home Assistant par Solaire Domotique.
 - Les éléments désactivés et ceux sans date d’activité ne sont pas ciblés par le nettoyage par ancienneté.
 
 ## Installation
-Dépôt HACS personnalisé, catégorie Integration. Installer la version 1.0.0, redémarrer Home Assistant et recharger l’intégration. Le panneau Cleaner est réservé aux administrateurs.
+Dépôt HACS personnalisé, catégorie Integration. Installer la version 1.0.1, redémarrer Home Assistant et recharger l’intégration. Le panneau Cleaner est réservé aux administrateurs.
